@@ -11,7 +11,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     localStorage.getItem('organizationSlug') || 'tech-innovations'
   );
 
-  const handleOrganizationChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleOrganizationChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newSlug = e.target.value;
     setOrganizationSlug(newSlug);
     localStorage.setItem('organizationSlug', newSlug);
@@ -48,13 +48,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <label className="text-sm font-medium text-gray-700">
                   Organization:
                 </label>
-                <input
-                  type="text"
+                <select
                   value={organizationSlug}
                   onChange={handleOrganizationChange}
-                  className="px-3 py-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
-                  placeholder="org-slug"
-                />
+                  className="px-3 py-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 bg-white"
+                >
+                  <option value="tech-innovations">Tech Innovations</option>
+                  <option value="creative-studios">Creative Studios</option>
+                </select>
               </div>
             </div>
           </div>
